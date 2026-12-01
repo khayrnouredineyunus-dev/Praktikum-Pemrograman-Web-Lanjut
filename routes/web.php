@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MencobaController;
 use App\Http\Controllers\PostController;
@@ -8,6 +10,11 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectImageController;
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects');
+
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -26,6 +33,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->name('projects.edit');
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
+
+    Route::get('/admin/contacts', [ContactAdminController::class, 'index'])->name('admin.contacts.index');
+    Route::get('/admin/contacts/{contact}', [ContactAdminController::class, 'show'])->name('admin.contacts.show');
 
     Route::post('/projects/{project}/images', [ProjectImageController::class, 'store'])->name('projects.images.store');
     Route::put('/projects/{project}/images/{image}', [ProjectImageController::class, 'update'])->name('projects.images.update');

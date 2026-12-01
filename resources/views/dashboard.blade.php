@@ -14,6 +14,8 @@
         <x-stat-card label="Total Project" :value="$stats['projects']" color="aksen" />
         <x-stat-card label="Foto Galeri" :value="$stats['images']" color="aksen" />
         <x-stat-card label="Pengguna" :value="$stats['users']" />
+        <x-stat-card label="Pesan Masuk" :value="$stats['messages']" color="biru" />
+        <x-stat-card label="Belum Dibaca" :value="$stats['unread']" color="kuning" />
     </div>
 
     <h2 class="judul-bagian">Project dengan foto terbanyak</h2>

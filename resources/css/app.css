@@ -394,3 +394,112 @@ a.lencana:hover {
     align-items: center;
     gap: 0.35rem;
 }
+
+
+/* ===== Pertemuan 12: form kontak dan pesan masuk ===== */
+.form-kontak {
+    margin-top: 1.5rem;
+    max-width: 560px;
+}
+.form-kontak .form-group {
+    margin-bottom: 1rem;
+}
+.form-kontak label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.form-kontak input,
+.form-kontak textarea {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+}
+.form-kontak textarea {
+    resize: vertical;
+}
+.form-kontak .input-error {
+    border-color: var(--aksen);
+}
+.form-kontak button {
+    padding: 0.6rem 1.25rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--tinta);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.pesan-error {
+    margin-top: 0.3rem;
+    color: var(--aksen);
+    font-size: 0.85rem;
+}
+
+.tabel-gulir {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+.tabel-pesan {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.9rem;
+}
+.tabel-pesan th,
+.tabel-pesan td {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--garis);
+    text-align: left;
+    vertical-align: top;
+}
+.tabel-pesan th {
+    background: var(--latar);
+    font-weight: 600;
+}
+.tabel-pesan tr.belum-dibaca td {
+    font-weight: 600;
+}
+.tabel-pesan a {
+    color: var(--aksen);
+    text-decoration: none;
+}
+.tabel-pesan a:hover {
+    text-decoration: underline;
+}
+
+.lencana-belum {
+    border-color: #e6b3a8;
+    background: #fbeae6;
+    color: var(--aksen);
+}
+.lencana-sudah {
+    border-color: #b9dcc4;
+    background: #e8f4ec;
+    color: #1f5a35;
+}
+
+.detail-pesan {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0.4rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+.detail-pesan dt {
+    color: var(--redup);
+}
+.isi-pesan {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-radius: 6px;
+}
+

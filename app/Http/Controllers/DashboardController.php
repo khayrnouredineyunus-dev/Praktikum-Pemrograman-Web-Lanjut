@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Contact;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\ProjectImage;
@@ -18,6 +19,8 @@ class DashboardController extends Controller
             'projects'  => Project::count(),
             'images'    => ProjectImage::count(),
             'users'     => User::count(),
+            'messages'  => Contact::count(),
+            'unread'    => Contact::where('is_read', false)->count(),
         ];
 
         $latestPosts = Post::latest()->take(5)->get();
