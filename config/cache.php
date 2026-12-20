@@ -131,6 +131,13 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    'serializable_classes' => [
+        \Illuminate\Database\Eloquent\Collection::class,
+        \Illuminate\Database\Eloquent\Relations\Pivot::class,
+        \Illuminate\Support\Carbon::class,
+        \App\Models\Project::class,
+        \App\Models\Category::class,
+        \App\Models\Technology::class,
+    ],
 
 ];

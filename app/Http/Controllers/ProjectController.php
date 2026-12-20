@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Project;
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -75,8 +76,10 @@ class ProjectController extends Controller
 
         $projects = $query->paginate(9)->withQueryString();
 
-        $categories   = Category::orderBy('name')->get();
-        $technologies = Technology::orderBy('name')->get();
+        // Daftar untuk dropdown jarang berubah, jadi disimpan sementara.
+        // Query project di atas tidak di-cache karena kombinasi filternya tidak terbatas.
+        $categories   = Cache::remember('portfolio.categories', 3600, fn () => Category::orderBy('name')->get());
+        $technologies = Cache::remember('portfolio.technologies', 3600, fn () => Technology::orderBy('name')->get());
         $opsiUrut     = self::OPSI_URUT;
 
         $adaFilter = $cari !== '' || $kategori !== '' || $teknologi !== ''
@@ -122,6 +125,8 @@ class ProjectController extends Controller
 
         $project = Project::create($validated);
         $project->technologies()->attach($technologyIds);
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects')
             ->with('success', 'Project berhasil ditambahkan.');
@@ -176,6 +181,8 @@ class ProjectController extends Controller
         $project->update($validated);
         $project->technologies()->sync($technologyIds);
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.show', $project)
             ->with('success', 'Project berhasil diperbarui.');
     }
@@ -191,6 +198,8 @@ class ProjectController extends Controller
         }
 
         $project->delete();
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects')
             ->with('deleted', 'Project beserta semua filenya berhasil dihapus.');

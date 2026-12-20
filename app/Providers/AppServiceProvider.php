@@ -3,8 +3,12 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Models\Category;
 use App\Models\Post;
+use App\Models\Technology;
+use App\Observers\CategoryObserver;
 use App\Observers\PostObserver;
+use App\Observers\TechnologyObserver;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -26,6 +30,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Post::observe(PostObserver::class);
+        Category::observe(CategoryObserver::class);
+        Technology::observe(TechnologyObserver::class);
 
         Paginator::useBootstrapFour();
 

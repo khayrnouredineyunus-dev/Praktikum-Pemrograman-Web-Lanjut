@@ -5,19 +5,23 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Project;
 use App\Models\Technology;
+use Illuminate\Support\Facades\Cache;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $featured = Project::with('category', 'technologies')
-            ->where('status', 'published')
-            ->where('is_featured', true)
-            ->latest()
-            ->take(6)
-            ->get();
+        // Relasi category dan technologies ikut dimuat karena kartu project memakainya.
+        $featured = Cache::remember('portfolio.featured', 1800, fn () =>
+            Project::with('category', 'technologies')
+                ->where('status', 'published')
+                ->where('is_featured', true)
+                ->latest()
+                ->take(6)
+                ->get());
 
-        $technologies = Technology::orderBy('name')->get();
+        $technologies = Cache::remember('portfolio.technologies', 3600, fn () =>
+            Technology::orderBy('name')->get());
 
         $categoryCounts = Category::withCount([
             'projects' => fn ($q) => $q->where('status', 'published'),
