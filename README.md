@@ -1,58 +1,265 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portfolio Khayr
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website portfolio pribadi untuk mata kuliah Praktikum Pemrograman Web Lanjut. Pengunjung bisa melihat daftar project, mencari dan memfilternya, lalu mengirim pesan lewat form kontak. Admin mengelola project, foto, post, kategori, dan pesan masuk.
 
-## About Laravel
+- Nama: Khayr Nouredine Yunus
+- Prodi: D-IV Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi UGM
+- Dibuat dengan Laravel 13, MySQL, Blade, Tailwind CSS 3, Alpine.js, dan Vite
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Domain dan entitas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Domain yang dipilih adalah **portfolio pribadi**. Istilah di soal dipetakan seperti ini:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Istilah umum | Di proyek ini | Tabel |
+|---|---|---|
+| Item | Project | `projects` |
+| Kategori | Kategori | `categories` |
+| Tag | Teknologi | `technologies` |
+| Galeri | Foto project | `project_images` |
+| Pesan | Pesan kontak | `contacts` |
 
-## Learning Laravel
+Field khusus domain adalah `project_date` (tanggal project). Field ini diisi lewat form admin, tampil di halaman detail, dan bisa dipakai untuk mengurutkan daftar project.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pengunjung:
+- Daftar project berstatus published, 9 per halaman
+- Pencarian, filter kategori dan teknologi, serta pengurutan yang bisa dipakai bersamaan
+- Detail project dengan galeri foto dan project lain yang sekategori
+- Form kontak dengan validasi, dibatasi 3 kiriman per menit
+- REST API untuk project, kategori, dan teknologi
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Admin:
+- Dashboard berisi ringkasan data, project terbaru, status cache, dan antrean
+- Tambah, ubah, dan hapus project beserta thumbnail dan galeri
+- Ubah nama kategori
+- Kelola post, termasuk trash dan restore
+- Membaca pesan masuk
 
-## Agentic Development
+## Instalasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Kebutuhan: PHP 8.3 ke atas, Composer, Node.js, dan MySQL.
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/khayrnouredineyunus-dev/Praktikum-Pemrograman-Web-Lanjut.git
+cd Praktikum-Pemrograman-Web-Lanjut
 
-php artisan boost:install
+composer install
+npm install
+
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database MySQL bernama `portofolio`, lalu sesuaikan `.env`:
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=portofolio
+DB_USERNAME=root
+DB_PASSWORD=
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+```
 
-## Code of Conduct
+Siapkan tabel, data contoh, dan link folder upload:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+```
 
-## Security Vulnerabilities
+Jalankan di dua terminal:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan serve
+php artisan queue:work
+```
 
-## License
+Buka `http://localhost:8000`. Worker dibutuhkan supaya notifikasi dari form kontak diproses.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Akun contoh
+
+| Peran | Email | Password |
+|---|---|---|
+| Admin | admin@example.com | password123 |
+| User biasa | test@example.com | password |
+
+Akun ini hanya untuk percobaan lokal. Data project dari seeder juga data contoh.
+
+## Route penting
+
+| Method | URL | Keterangan | Akses |
+|---|---|---|---|
+| GET | `/` | Beranda | publik |
+| GET | `/projects` | Daftar project, parameter `search`, `category`, `technology`, `sort`, `page` | publik |
+| GET | `/projects/{slug}` | Detail project | publik |
+| GET | `/about`, `/education` | Profil dan pendidikan | publik |
+| GET, POST | `/contact` | Form kontak | publik |
+| GET | `/login` | Masuk | tamu |
+| GET | `/dashboard` | Dashboard | login |
+| GET, POST | `/projects/create`, `/projects` | Tambah project | login |
+| GET, PUT, DELETE | `/projects/{id}/edit`, `/projects/{id}` | Ubah dan hapus project | admin |
+| GET, PUT | `/admin/categories`, `/admin/categories/{id}` | Ubah nama kategori | admin |
+| GET | `/admin/contacts` | Pesan masuk | admin |
+| POST | `/admin/cache/clear` | Bersihkan cache portfolio | admin |
+| GET | `/posts` | Kelola post | admin |
+
+## REST API
+
+Semua endpoint publik, hanya menampilkan project published, dan dibatasi **60 permintaan per menit** per IP. Kalau lewat batas, server membalas 429.
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/projects` | Daftar project, 9 per halaman. Parameter `search`, `category`, `page` |
+| GET | `/api/projects/{slug}` | Detail satu project |
+| GET | `/api/categories` | Daftar kategori dan jumlah project |
+| GET | `/api/technologies` | Daftar teknologi |
+
+Contoh:
+
+```bash
+curl "http://localhost:8000/api/projects?category=web&search=kasir"
+```
+
+## Cache
+
+Data yang jarang berubah disimpan di cache (driver database):
+
+| Key | Isi | Lama simpan |
+|---|---|---|
+| `portfolio.featured` | Project unggulan di Beranda | 30 menit |
+| `portfolio.technologies` | Daftar teknologi | 1 jam |
+| `portfolio.categories` | Daftar kategori untuk filter | 1 jam |
+| `portfolio.category-counts` | Jumlah project per kategori | 1 jam |
+
+Cache dihapus otomatis saat datanya berubah, lewat `ProjectController`, `CategoryObserver`, dan `TechnologyObserver`. Class yang boleh dibaca dari cache didaftarkan di `config/cache.php` pada opsi `serializable_classes`.
+
+## Queue
+
+Antrean memakai database (`QUEUE_CONNECTION=database`). Setiap pesan kontak mengirim job `SendContactNotification`, jadi pengunjung tidak perlu menunggu proses notifikasi. Job yang gagal bisa dilihat dan diulang:
+
+```bash
+php artisan queue:failed
+php artisan queue:retry all
+```
+
+## Menjalankan test
+
+```bash
+npm run build
+php artisan test
+```
+
+Test memakai SQLite di memori, jadi ekstensi `pdo_sqlite` harus aktif dan data di MySQL tidak terpengaruh.
+
+## Catatan deployment
+
+1. Atur `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` sesuai domain, dan kredensial database.
+2. Pasang dependensi dan build aset:
+
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   npm ci && npm run build
+   php artisan migrate --force
+   php artisan storage:link
+   ```
+
+3. Simpan konfigurasi ke cache:
+
+   ```bash
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   ```
+
+4. Jalankan `php artisan queue:work` lewat Supervisor atau systemd supaya hidup terus. Setelah update kode, jalankan `php artisan queue:restart`.
+5. Arahkan web server ke folder `public`, dan jangan pakai akun contoh dari seeder.
+
+## ERD
+
+```mermaid
+erDiagram
+    categories ||--o{ projects : "punya"
+    projects ||--o{ project_images : "punya"
+    projects ||--o{ project_technology : ""
+    technologies ||--o{ project_technology : ""
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string role
+        timestamp email_verified_at
+        string password
+        string remember_token
+        timestamps timestamps
+    }
+    categories {
+        bigint id PK
+        string name UK
+        string slug UK
+        timestamps timestamps
+    }
+    technologies {
+        bigint id PK
+        string name UK
+        string slug UK
+        timestamps timestamps
+    }
+    projects {
+        bigint id PK
+        string judul
+        string slug UK
+        bigint category_id FK
+        string stack
+        string short_description
+        mediumtext deskripsi
+        string status
+        date project_date
+        boolean is_featured
+        string link
+        string repository_url
+        string thumbnail
+        timestamps timestamps
+    }
+    project_technology {
+        bigint project_id PK, FK
+        bigint technology_id PK, FK
+    }
+    project_images {
+        bigint id PK
+        bigint project_id FK
+        string path
+        string caption
+        int sort_order
+        timestamps timestamps
+    }
+    posts {
+        bigint id PK
+        string title
+        mediumtext description
+        enum status
+        timestamps timestamps
+        timestamp deleted_at
+    }
+    contacts {
+        bigint id PK
+        string name
+        string email
+        string subject
+        text message
+        boolean is_read
+        timestamps timestamps
+    }
+```
+
+Tabel `users`, `posts`, dan `contacts` berdiri sendiri. Tabel bawaan Laravel seperti `sessions`, `cache`, dan `jobs` tidak digambar.
+
+## Video demo
+
+(link menyusul)
