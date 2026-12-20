@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>{{ $judul }} - Khayr Nouredine Yunus</title>
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
+    <header class="relative flex items-center justify-between gap-4 overflow-hidden bg-utama px-5 py-4 text-white sm:px-8 lg:flex-col lg:items-start lg:p-12">
+        <p class="font-bold">Khayr Nouredine Yunus</p>
+        <a href="{{ route('home') }}" class="relative z-10 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-kontrol border border-white/60 px-4 text-sm font-semibold transition-colors hover:bg-white hover:text-utama-tua focus-visible:outline-white lg:order-last">
+            <x-ui.icon name="arrow-left" size="16" />
+            <span class="sm:hidden">Beranda</span><span class="hidden sm:inline">Kembali ke beranda</span>
+        </a>
+        <span aria-hidden="true" class="absolute bottom-24 left-8 hidden text-[clamp(14rem,24vw,24rem)] font-extrabold leading-none tracking-tighter text-aksen-400 lg:block">KNY</span>
+    </header>
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <main class="flex items-start justify-center px-5 py-10 sm:px-8 sm:py-16 lg:items-center">
+        <div class="w-full max-w-md">
+            <h1 class="text-h1">{{ $judul }}</h1>
+            @if ($deskripsi)
+                <p class="mt-3 text-netral-600">{{ $deskripsi }}</p>
+            @endif
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+            <div class="mt-8">{{ $slot }}</div>
         </div>
-    </body>
+    </main>
+</body>
 </html>
