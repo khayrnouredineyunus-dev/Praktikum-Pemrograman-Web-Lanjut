@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendContactNotification;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 
@@ -30,7 +31,10 @@ class ContactController extends Controller
             'message.min'      => 'Pesan minimal 10 karakter.',
         ]);
 
-        Contact::create($data);
+        $contact = Contact::create($data);
+
+        // Notifikasi dikerjakan worker di belakang layar, pengunjung langsung dapat respons.
+        SendContactNotification::dispatch($contact);
 
         return back()->with('success', 'Pesan berhasil dikirim. Terima kasih!');
     }
