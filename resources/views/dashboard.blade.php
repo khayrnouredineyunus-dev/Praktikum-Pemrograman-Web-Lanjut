@@ -21,6 +21,8 @@
     </div>
 
     @if (Auth::user()->role === 'admin')
+        <p class="aksi"><a href="{{ route('admin.categories.index') }}">Kelola kategori</a></p>
+
         <h2 class="judul-bagian">Status cache</h2>
         <p class="kartu-meta">Data portfolio yang disimpan sementara. Tombol di bawah hanya menghapus key portfolio, bukan seluruh cache.</p>
 

@@ -1,5 +1,5 @@
 @aware(['name' => null, 'id' => null, 'bantu' => null, 'bag' => 'default'])
-@props(['name' => null, 'id' => null, 'type' => 'text'])
+@props(['name' => null, 'id' => null, 'bag' => 'default', 'type' => 'text'])
 
 @php
     $idKontrol = $id ?? rtrim($name, '[]');

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryAdminController;
 use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
@@ -37,6 +38,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/admin/contacts', [ContactAdminController::class, 'index'])->name('admin.contacts.index');
     Route::get('/admin/contacts/{contact}', [ContactAdminController::class, 'show'])->name('admin.contacts.show');
+
+    Route::get('/admin/categories', [CategoryAdminController::class, 'index'])->name('admin.categories.index');
+    Route::put('/admin/categories/{category}', [CategoryAdminController::class, 'update'])->name('admin.categories.update');
 
     Route::post('/admin/cache/clear', [DashboardController::class, 'bersihkanCache'])->name('admin.cache.clear');
 
