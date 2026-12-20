@@ -11,6 +11,8 @@ class SendContactNotification implements ShouldQueue
 {
     use Queueable;
 
+    public int $tries = 2;
+
     public function __construct(public Contact $contact)
     {
     }
@@ -23,5 +25,10 @@ class SendContactNotification implements ShouldQueue
         Log::info("Pesan baru dari {$this->contact->name}", [
             'contact_id' => $this->contact->id,
         ]);
+    }
+
+    public function failed(\Throwable $e): void
+    {
+        Log::error("Job gagal untuk pesan #{$this->contact->id}: ".$e->getMessage());
     }
 }
