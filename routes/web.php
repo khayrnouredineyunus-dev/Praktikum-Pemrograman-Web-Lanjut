@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MencobaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
@@ -48,13 +49,7 @@ Route::middleware('auth')->get('/profile-saya', function () {
 
 Route::get('/mencoba', [MencobaController::class, 'index']);
 
-Route::get('/', function () {
-    return view('home', [
-        'nama'    => 'Khayr Nouredine Yunus',
-        'peran'   => 'Mahasiswa D-IV Teknologi Rekayasa Perangkat Lunak',
-        'ringkas' => 'Mahasiswa Teknologi Rekayasa Perangkat Lunak di Sekolah Vokasi Universitas Gadjah Mada dengan minat pada pengembangan perangkat lunak secara menyeluruh, mulai dari aplikasi web, aplikasi mobile, hingga perancangan basis data. Terbiasa mengerjakan proyek individu maupun tim, termasuk kompetisi pengembangan perangkat lunak, dengan fokus pada praktik rekayasa perangkat lunak yang baik dari tahap desain hingga pengujian.',
-    ]);
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/about', function () {
     return view('about', [
