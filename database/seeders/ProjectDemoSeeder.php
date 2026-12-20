@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Project;
 use App\Models\Technology;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class ProjectDemoSeeder extends Seeder
@@ -168,7 +169,73 @@ class ProjectDemoSeeder extends Seeder
                 'unggulan'  => false,
                 'teknologi' => ['Flutter', 'Firebase'],
             ],
-            // Tiga project draft: tidak boleh tampil untuk pengunjung.
+            [
+                'judul'     => 'Sistem Pengaduan Warga',
+                'kategori'  => 'Web',
+                'stack'     => 'Laravel, MySQL, Tailwind CSS',
+                'ringkas'   => 'Laporan warga desa dengan status penanganan.',
+                'deskripsi' => 'Warga mengirim laporan disertai foto dan lokasi, lalu perangkat desa memperbarui status penanganannya. Riwayat laporan bisa dilihat kembali oleh pelapor.',
+                'status'    => 'published',
+                'tanggal'   => '2026-08-02',
+                'unggulan'  => true,
+                'teknologi' => ['Laravel', 'MySQL', 'Tailwind CSS'],
+            ],
+            [
+                'judul'     => 'Aplikasi Jadwal Kuliah',
+                'kategori'  => 'Mobile',
+                'stack'     => 'Flutter, Firebase',
+                'ringkas'   => 'Jadwal kuliah mingguan dengan info ruang kelas.',
+                'deskripsi' => 'Aplikasi mobile yang menampilkan jadwal kuliah per hari lengkap dengan nama dosen dan ruang. Perubahan jadwal tersinkron ke semua perangkat lewat Firebase.',
+                'status'    => 'published',
+                'tanggal'   => '2026-09-18',
+                'unggulan'  => true,
+                'teknologi' => ['Flutter', 'Firebase'],
+            ],
+            [
+                'judul'     => 'Aplikasi Pencatat Keuangan',
+                'kategori'  => 'Mobile',
+                'stack'     => 'Flutter',
+                'ringkas'   => 'Catatan pemasukan dan pengeluaran bulanan.',
+                'deskripsi' => 'Pengguna mencatat transaksi harian menurut jenis pengeluaran. Di akhir bulan aplikasi menampilkan total dan sisa anggaran.',
+                'status'    => 'published',
+                'tanggal'   => '2026-05-27',
+                'unggulan'  => false,
+                'teknologi' => ['Flutter'],
+            ],
+            [
+                'judul'     => 'Inventaris Laboratorium',
+                'kategori'  => 'Desktop',
+                'stack'     => 'Python, MySQL',
+                'ringkas'   => 'Pendataan alat laboratorium dan peminjamannya.',
+                'deskripsi' => 'Aplikasi desktop untuk mencatat alat laboratorium, kondisi barang, dan siapa yang meminjam. Data tersimpan di MySQL sehingga bisa dipakai di beberapa komputer.',
+                'status'    => 'published',
+                'tanggal'   => '2026-06-30',
+                'unggulan'  => false,
+                'teknologi' => ['Python', 'MySQL'],
+            ],
+            [
+                'judul'     => 'Konversi Dokumen Massal',
+                'kategori'  => 'Desktop',
+                'stack'     => 'Python',
+                'ringkas'   => 'Mengubah banyak dokumen ke PDF sekaligus.',
+                'deskripsi' => 'Pengguna memilih satu folder, lalu aplikasi mengubah semua dokumen di dalamnya menjadi PDF. Nama berkas yang gagal diproses ditampilkan di akhir.',
+                'status'    => 'published',
+                'tanggal'   => '2025-12-16',
+                'unggulan'  => false,
+                'teknologi' => ['Python'],
+            ],
+            [
+                'judul'     => 'Pemantau Suhu Ruangan',
+                'kategori'  => 'Desktop',
+                'stack'     => 'Python, Firebase',
+                'ringkas'   => 'Grafik suhu ruang server dari sensor.',
+                'deskripsi' => 'Data suhu dari sensor dibaca setiap menit dan ditampilkan sebagai grafik. Aplikasi memberi peringatan saat suhu melewati batas yang ditentukan.',
+                'status'    => 'published',
+                'tanggal'   => '2026-07-24',
+                'unggulan'  => false,
+                'teknologi' => ['Python', 'Firebase'],
+            ],
+            // Empat project draft: tidak boleh tampil untuk pengunjung.
             [
                 'judul'     => 'Game Tebak Angka',
                 'kategori'  => 'Desktop',
@@ -202,6 +269,17 @@ class ProjectDemoSeeder extends Seeder
                 'unggulan'  => false,
                 'teknologi' => ['Flutter', 'Firebase'],
             ],
+            [
+                'judul'     => 'Sistem Parkir Kampus',
+                'kategori'  => 'Desktop',
+                'stack'     => 'Python, MySQL',
+                'ringkas'   => 'Pencatatan kendaraan masuk dan keluar area parkir.',
+                'deskripsi' => 'Petugas mencatat nomor kendaraan saat masuk dan keluar, lalu sistem menghitung sisa tempat. Fitur laporan mingguan belum dikerjakan.',
+                'status'    => 'draft',
+                'tanggal'   => '2026-12-03',
+                'unggulan'  => false,
+                'teknologi' => ['Python', 'MySQL'],
+            ],
         ];
 
         $jumlah = count($data);
@@ -231,5 +309,11 @@ class ProjectDemoSeeder extends Seeder
                 collect($item['teknologi'])->map(fn ($nama) => $teknologi[$nama]->id)->all()
             );
         }
+
+        // Seeder tidak lewat controller, jadi cache Home dihapus di sini.
+        Cache::forget('portfolio.featured');
+        Cache::forget('portfolio.categories');
+        Cache::forget('portfolio.technologies');
+        Cache::forget('portfolio.category-counts');
     }
 }

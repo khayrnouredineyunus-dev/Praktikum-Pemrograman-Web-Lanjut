@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PostTableSeeder::class,
             RandomPostTableSeeder::class,
+            ProjectDemoSeeder::class,
         ]);
     }
 }
