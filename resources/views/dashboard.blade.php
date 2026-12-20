@@ -16,6 +16,8 @@
         <x-stat-card label="Pengguna" :value="$stats['users']" />
         <x-stat-card label="Pesan Masuk" :value="$stats['messages']" color="biru" />
         <x-stat-card label="Belum Dibaca" :value="$stats['unread']" color="kuning" />
+        <x-stat-card label="Total Kategori" :value="$stats['categories']" color="hijau" />
+        <x-stat-card label="Total Teknologi" :value="$stats['technologies']" color="biru" />
     </div>
 
     @if (Auth::user()->role === 'admin')
@@ -60,6 +62,16 @@
             <x-stat-card label="Job Gagal" :value="$antrean['gagal']" color="aksen" />
         </div>
     @endif
+
+    <h2 class="judul-bagian">Project terbaru</h2>
+    @forelse ($latestProjects as $project)
+        <article class="kartu">
+            <h2><a href="{{ route('projects.show', $project) }}">{{ $project->judul }}</a></h2>
+            <p class="kartu-meta">{{ $project->category?->name ?? 'Tanpa kategori' }} | Status: {{ $project->status }} | Dibuat: {{ $project->created_at?->format('d M Y') }}</p>
+        </article>
+    @empty
+        <p>Belum ada project.</p>
+    @endforelse
 
     <h2 class="judul-bagian">Project dengan foto terbanyak</h2>
     @forelse ($topProjects as $project)

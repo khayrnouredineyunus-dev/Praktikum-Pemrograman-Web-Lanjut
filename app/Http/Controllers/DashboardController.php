@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Contact;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\ProjectImage;
+use App\Models\Technology;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -31,9 +33,13 @@ class DashboardController extends Controller
             'users'     => User::count(),
             'messages'  => Contact::count(),
             'unread'    => Contact::where('is_read', false)->count(),
+            'categories'   => Category::count(),
+            'technologies' => Technology::count(),
         ];
 
         $latestPosts = Post::latest()->take(5)->get();
+
+        $latestProjects = Project::with('category')->latest()->take(5)->get();
 
         $topProjects = Project::withCount('images')
             ->orderByDesc('images_count')
@@ -60,7 +66,7 @@ class DashboardController extends Controller
             ];
         }
 
-        return view('dashboard', compact('stats', 'latestPosts', 'topProjects', 'statusCache', 'antrean'));
+        return view('dashboard', compact('stats', 'latestPosts', 'latestProjects', 'topProjects', 'statusCache', 'antrean'));
     }
 
     public function bersihkanCache()
