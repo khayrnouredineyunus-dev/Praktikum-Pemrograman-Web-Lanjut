@@ -18,10 +18,6 @@
         @csrf
         @method('PUT')
         
-        <input type="hidden" name="_token" value="kombinasi-acak-panjang">
-
-        <input type="hidden" name="_method" value="PUT">
-        
         <div class="form-group">
             <label for="title">Title</label>
             <input type="text" id="title" name="title" value="{{ old('title', $post->title) }}">
