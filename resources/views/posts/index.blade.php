@@ -6,10 +6,6 @@
 <div class="container">
     <h1>Blog Posts</h1>
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
     <p><a href="{{ route('posts.create') }}">Create New Post</a></p>
 
     <form action="{{ route('posts.index') }}" method="GET">

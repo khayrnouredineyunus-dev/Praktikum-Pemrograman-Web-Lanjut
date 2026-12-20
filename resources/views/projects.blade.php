@@ -6,14 +6,6 @@
     <section>
         <h1>Projects</h1>
 
-        @if (session('success'))
-            <div class="pesan-sukses">{{ session('success') }}</div>
-        @endif
-
-        @if (session('deleted'))
-            <div class="pesan-hapus">{{ session('deleted') }}</div>
-        @endif
-
         <form action="{{ route('projects') }}" method="GET" class="filter">
             <input type="text" name="search" value="{{ $cari }}" placeholder="Cari judul, stack, atau deskripsi">
 

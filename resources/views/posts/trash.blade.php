@@ -6,10 +6,6 @@
 <div class="container">
     <h1>Trash</h1>
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
     <p><a href="{{ route('posts.index') }}">Kembali ke daftar post</a></p>
 
     @forelse ($posts as $post)

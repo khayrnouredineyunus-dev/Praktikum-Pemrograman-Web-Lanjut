@@ -7,10 +7,6 @@
     <h1>Dashboard</h1>
     <p class="kartu-meta">Ringkasan data portfolio. Semua angka dihitung langsung di database.</p>
 
-    @if (session('success'))
-        <div class="pesan-sukses">{{ session('success') }}</div>
-    @endif
-
     <div class="statistik">
         <x-stat-card label="Total Post" :value="$stats['posts']" color="biru" />
         <x-stat-card label="Published" :value="$stats['published']" color="hijau" />

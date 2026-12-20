@@ -4,10 +4,6 @@
 
 @section('content')
 <div class="container">
-    @if (session('success'))
-        <div class="pesan-sukses">{{ session('success') }}</div>
-    @endif
-
     <h1>
         {{ $project->judul }}
         @if ($project->status === 'draft')

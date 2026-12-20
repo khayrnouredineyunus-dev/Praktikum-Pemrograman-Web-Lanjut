@@ -6,10 +6,6 @@
 <div class="container">
     <h1>Edit Project</h1>
 
-    @if (session('success'))
-        <div class="pesan-sukses">{{ session('success') }}</div>
-    @endif
-
     @if ($errors->any())
         <ul class="daftar-error">
             @foreach ($errors->all() as $error)
