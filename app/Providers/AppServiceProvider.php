@@ -9,7 +9,6 @@ use App\Models\Technology;
 use App\Observers\CategoryObserver;
 use App\Observers\PostObserver;
 use App\Observers\TechnologyObserver;
-use Illuminate\Pagination\Paginator;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -32,8 +31,6 @@ class AppServiceProvider extends ServiceProvider
         Post::observe(PostObserver::class);
         Category::observe(CategoryObserver::class);
         Technology::observe(TechnologyObserver::class);
-
-        Paginator::useBootstrapFour();
 
         // Batas request per menit. Dipakai lewat middleware throttle:nama-limiter.
         RateLimiter::for('portfolio-api', function (Request $request) {
