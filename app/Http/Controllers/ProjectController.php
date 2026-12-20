@@ -143,7 +143,15 @@ class ProjectController extends Controller
 
         $project->load('category', 'technologies', 'images');
 
-        return view('projects.show', compact('project'));
+        $terkait = Project::with('category', 'technologies')
+            ->where('status', 'published')
+            ->where('category_id', $project->category_id)
+            ->whereKeyNot($project->id)
+            ->latest()
+            ->limit(3)
+            ->get();
+
+        return view('projects.show', compact('project', 'terkait'));
     }
 
     public function edit(Project $project)
