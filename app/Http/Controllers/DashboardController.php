@@ -7,9 +7,19 @@ use App\Models\Post;
 use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
+    // Key cache portfolio yang dipantau dan bisa dibersihkan dari dashboard.
+    private const KEY_CACHE = [
+        'portfolio.featured'        => 'Project unggulan di Home',
+        'portfolio.technologies'    => 'Daftar teknologi',
+        'portfolio.categories'      => 'Daftar kategori untuk filter',
+        'portfolio.category-counts' => 'Jumlah project per kategori',
+    ];
+
     public function index()
     {
         $stats = [
@@ -31,6 +41,36 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        return view('dashboard', compact('stats', 'latestPosts', 'topProjects'));
+        // Status cache dan antrean hanya dihitung untuk admin.
+        $statusCache = [];
+        $antrean     = null;
+
+        if (auth()->user()->role === 'admin') {
+            foreach (self::KEY_CACHE as $key => $keterangan) {
+                $statusCache[] = [
+                    'key'        => $key,
+                    'keterangan' => $keterangan,
+                    'ada'        => Cache::has($key),
+                ];
+            }
+
+            $antrean = [
+                'pending' => DB::table('jobs')->count(),
+                'gagal'   => DB::table('failed_jobs')->count(),
+            ];
+        }
+
+        return view('dashboard', compact('stats', 'latestPosts', 'topProjects', 'statusCache', 'antrean'));
+    }
+
+    public function bersihkanCache()
+    {
+        // Hanya key portfolio yang dihapus. cache:clear akan ikut mereset hitungan throttle.
+        foreach (array_keys(self::KEY_CACHE) as $key) {
+            Cache::forget($key);
+        }
+
+        return redirect()->route('dashboard')
+            ->with('success', 'Cache portfolio berhasil dibersihkan.');
     }
 }

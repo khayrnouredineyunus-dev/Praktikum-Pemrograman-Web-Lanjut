@@ -22,5 +22,7 @@ class CategoryObserver
         Cache::forget('portfolio.categories');
         // Kartu project unggulan memuat nama kategori.
         Cache::forget('portfolio.featured');
+        // Jumlah project per kategori ikut berubah.
+        Cache::forget('portfolio.category-counts');
     }
 }

@@ -23,9 +23,10 @@ class HomeController extends Controller
         $technologies = Cache::remember('portfolio.technologies', 3600, fn () =>
             Technology::orderBy('name')->get());
 
-        $categoryCounts = Category::withCount([
-            'projects' => fn ($q) => $q->where('status', 'published'),
-        ])->orderBy('name')->get();
+        $categoryCounts = Cache::remember('portfolio.category-counts', 3600, fn () =>
+            Category::withCount([
+                'projects' => fn ($q) => $q->where('status', 'published'),
+            ])->orderBy('name')->get());
 
         return view('home', [
             'nama'           => 'Khayr Nouredine Yunus',

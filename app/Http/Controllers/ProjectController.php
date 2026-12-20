@@ -127,6 +127,7 @@ class ProjectController extends Controller
         $project->technologies()->attach($technologyIds);
 
         Cache::forget('portfolio.featured');
+        Cache::forget('portfolio.category-counts');
 
         return redirect()->route('projects')
             ->with('success', 'Project berhasil ditambahkan.');
@@ -182,6 +183,7 @@ class ProjectController extends Controller
         $project->technologies()->sync($technologyIds);
 
         Cache::forget('portfolio.featured');
+        Cache::forget('portfolio.category-counts');
 
         return redirect()->route('projects.show', $project)
             ->with('success', 'Project berhasil diperbarui.');
@@ -200,6 +202,7 @@ class ProjectController extends Controller
         $project->delete();
 
         Cache::forget('portfolio.featured');
+        Cache::forget('portfolio.category-counts');
 
         return redirect()->route('projects')
             ->with('deleted', 'Project beserta semua filenya berhasil dihapus.');

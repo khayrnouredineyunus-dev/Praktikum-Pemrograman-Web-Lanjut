@@ -38,6 +38,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/contacts', [ContactAdminController::class, 'index'])->name('admin.contacts.index');
     Route::get('/admin/contacts/{contact}', [ContactAdminController::class, 'show'])->name('admin.contacts.show');
 
+    Route::post('/admin/cache/clear', [DashboardController::class, 'bersihkanCache'])->name('admin.cache.clear');
+
     Route::post('/projects/{project}/images', [ProjectImageController::class, 'store'])->name('projects.images.store');
     Route::put('/projects/{project}/images/{image}', [ProjectImageController::class, 'update'])->name('projects.images.update');
     Route::delete('/projects/{project}/images/{image}', [ProjectImageController::class, 'destroy'])->name('projects.images.destroy');

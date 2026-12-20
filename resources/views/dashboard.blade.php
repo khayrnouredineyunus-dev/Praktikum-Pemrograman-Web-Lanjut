@@ -7,6 +7,10 @@
     <h1>Dashboard</h1>
     <p class="kartu-meta">Ringkasan data portfolio. Semua angka dihitung langsung di database.</p>
 
+    @if (session('success'))
+        <div class="pesan-sukses">{{ session('success') }}</div>
+    @endif
+
     <div class="statistik">
         <x-stat-card label="Total Post" :value="$stats['posts']" color="biru" />
         <x-stat-card label="Published" :value="$stats['published']" color="hijau" />
@@ -17,6 +21,49 @@
         <x-stat-card label="Pesan Masuk" :value="$stats['messages']" color="biru" />
         <x-stat-card label="Belum Dibaca" :value="$stats['unread']" color="kuning" />
     </div>
+
+    @if (Auth::user()->role === 'admin')
+        <h2 class="judul-bagian">Status cache</h2>
+        <p class="kartu-meta">Data portfolio yang disimpan sementara. Tombol di bawah hanya menghapus key portfolio, bukan seluruh cache.</p>
+
+        <div class="tabel-gulir">
+            <table class="tabel-pesan">
+                <thead>
+                    <tr>
+                        <th>Key</th>
+                        <th>Isi</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($statusCache as $item)
+                        <tr>
+                            <td>{{ $item['key'] }}</td>
+                            <td>{{ $item['keterangan'] }}</td>
+                            <td>
+                                @if ($item['ada'])
+                                    <span class="lencana lencana-sudah">Tersimpan</span>
+                                @else
+                                    <span class="lencana lencana-belum">Kosong</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        <form action="{{ route('admin.cache.clear') }}" method="POST">
+            @csrf
+            <button type="submit" class="tombol">Bersihkan cache</button>
+        </form>
+
+        <h2 class="judul-bagian">Antrean</h2>
+        <div class="statistik statistik-antrean">
+            <x-stat-card label="Job Menunggu" :value="$antrean['pending']" color="kuning" />
+            <x-stat-card label="Job Gagal" :value="$antrean['gagal']" color="aksen" />
+        </div>
+    @endif
 
     <h2 class="judul-bagian">Project dengan foto terbanyak</h2>
     @forelse ($topProjects as $project)

@@ -503,3 +503,14 @@ a.lencana:hover {
     border-radius: 6px;
 }
 
+
+/* ===== Pertemuan 13: cache dan antrean ===== */
+button.tombol {
+    border: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.statistik-antrean {
+    max-width: 480px;
+}
